@@ -91,17 +91,19 @@ class _ProfilePageState extends State<ProfilePage> {
       _telefoneController.text.trim(),
     );
 
-    if (mostrarAviso && sucesso) {
-      _mostrarMensagemSalvo();
+    if (sucesso && mounted) {
+      context.read<MatchingViewModel>().carregarFeed();
+
+      if (mostrarAviso) {
+        _mostrarMensagemSalvo();
+      }
     }
   }
 
   void _aoDigitar(String value) {
     if (_debounceTimer?.isActive ?? false) _debounceTimer!.cancel();
     _debounceTimer = Timer(const Duration(seconds: 1), () {
-      _autoSalvar(
-        mostrarAviso: true,
-      ); // Salva em silêncio 1 segundo após parar de digitar
+      _autoSalvar(mostrarAviso: true);
     });
   }
 
