@@ -47,7 +47,7 @@ class _LoginPageState extends State<LoginPage> {
 
         if (!mounted) return;
 
-        // Verifica se o estúdio já existe no banco
+        // Verifica se o estúdio já existe no banco de dados
         if (estudioViewModel.meuEstudio != null) {
           // Já tem cadastro, vai direto para a Home
           Navigator.pushReplacement(

@@ -334,11 +334,11 @@ class _ProjetosPageState extends State<ProjetosPage> {
                       return _buildCardProjeto(
                         projeto,
                         context,
-                      ); // <- Extrapole o código do seu Card para um widget
+                      );
                     },
                   ),
 
-            // ABA 2: MINHAS INSCRIÇÕES
+            // MINHAS INSCRIÇÕES
             viewModel.minhasInscricoes.isEmpty
                 ? const Center(
                     child: Text('Você ainda não se inscreveu em nenhuma vaga.'),
