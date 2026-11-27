@@ -183,7 +183,6 @@ class ProjetoViewModel extends ChangeNotifier {
   }
 
   // fluxo de candidaturas
-  // fluxo de candidaturas
   Future<bool> candidatarSe(Projeto projeto) async {
     final userId = _supabase.auth.currentUser?.id;
     if (userId == null) return false;
@@ -237,6 +236,7 @@ class ProjetoViewModel extends ChangeNotifier {
     }
   }
 
+  // Busca os candidatos de um projeto específico
   Future<List<Map<String, dynamic>>> buscarCandidatosDoProjeto(
     String projetoId,
   ) async {

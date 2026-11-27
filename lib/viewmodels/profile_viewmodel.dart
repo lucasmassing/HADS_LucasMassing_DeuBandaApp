@@ -515,6 +515,7 @@ class ProfileViewModel extends ChangeNotifier {
     }
   }
 
+  // Atualiza a foto de perfil do usuário
   Future<bool> atualizarFotoPerfil(XFile imageFile) async {
     _isLoading = true;
     notifyListeners();
@@ -538,6 +539,7 @@ class ProfileViewModel extends ChangeNotifier {
     }
   }
 
+  // Adiciona uma foto à galeria do usuário
   Future<bool> adicionarFotoGaleria(XFile imageFile) async {
     _isLoading = true;
     notifyListeners();
@@ -561,6 +563,7 @@ class ProfileViewModel extends ChangeNotifier {
     }
   }
 
+  // Remove uma foto da galeria do usuário
   Future<bool> removerFotoGaleria(String imageUrl) async {
     _isLoading = true;
     notifyListeners();

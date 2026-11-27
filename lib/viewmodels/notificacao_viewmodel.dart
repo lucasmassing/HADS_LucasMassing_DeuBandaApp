@@ -9,12 +9,13 @@ class NotificacaoViewModel extends ChangeNotifier {
 
   int get notificacoesNaoLidas =>
       _notificacoes.where((n) => n['lida'] == false).length;
-
+ // Construtor que aceita um cliente Supabase opcional
   NotificacaoViewModel({SupabaseClient? client})
     : _supabase = client ?? Supabase.instance.client {
     carregarNotificacoes();
   }
 
+// Carrega as notificações do usuário atual
   Future<void> carregarNotificacoes() async {
     final userId = _supabase.auth.currentUser?.id;
     if (userId == null) return;
@@ -32,6 +33,7 @@ class NotificacaoViewModel extends ChangeNotifier {
     }
   }
 
+// Marca uma notificação como lida
   Future<void> marcarNotificacaoComoLida(String id) async {
     try {
       await _supabase.from('notificacoes').update({'lida': true}).eq('id', id);
@@ -41,6 +43,7 @@ class NotificacaoViewModel extends ChangeNotifier {
     }
   }
 
+// Envia uma notificação para um perfil específico
   Future<void> enviarNotificacao({
     required String perfilId,
     required String mensagem,
