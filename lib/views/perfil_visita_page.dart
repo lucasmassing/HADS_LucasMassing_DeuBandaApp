@@ -47,7 +47,7 @@ class PerfilVisitaPage extends StatelessWidget {
                     const SizedBox(height: 24),
                   ],
                   if (artistasMap.isNotEmpty) ...[
-                    _buildArtistas(artistasMap),
+                    _buildArtistas(context, artistasMap),
                     const SizedBox(height: 24),
                   ],
                   if (instrumentosMap.isNotEmpty) ...[
@@ -203,7 +203,10 @@ class PerfilVisitaPage extends StatelessWidget {
     );
   }
 
-  Widget _buildArtistas(List artistasMap) {
+  Widget _buildArtistas(BuildContext context, List artistasMap) {
+    final artistNameLineHeight =
+        MediaQuery.textScalerOf(context).scale(12) * 1.5;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -215,7 +218,7 @@ class PerfilVisitaPage extends StatelessWidget {
           ),
         ),
         SizedBox(
-          height: 110,
+          height: 78 + artistNameLineHeight * 2,
           child: ListView.builder(
             scrollDirection: Axis.horizontal,
             itemCount: artistasMap.length,
