@@ -747,7 +747,7 @@ class _ProfilePageState extends State<ProfilePage> {
                       if (textEditingValue.text.length < 3) {
                         return const Iterable<Map<String, String>>.empty();
                       }
-                      return await viewModel.buscarArtistasNoiTunes(
+                      return await viewModel.buscarArtistasNoiTunes( // chama a API do Itunes para buscar artistas
                         textEditingValue.text,
                       );
                     },

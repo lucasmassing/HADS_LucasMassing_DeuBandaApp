@@ -322,6 +322,7 @@ class MatchingViewModel extends ChangeNotifier {
     }
   }
 
+// conexões e pedidos de match
   Future<bool> enviarMatch(String musicoDestinoId) async {
     final userId = _supabase.auth.currentUser?.id;
     if (userId == null) return false;

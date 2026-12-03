@@ -422,6 +422,7 @@ class ProfileViewModel extends ChangeNotifier {
     }
   }
 
+// Itunes api para buscar artistas com foto
   Future<List<Map<String, String>>> buscarArtistasNoiTunes(String query) async {
     if (query.trim().length < 3) return [];
     try {
